@@ -1,0 +1,14 @@
+name: Rotina
+on:
+  schedule:
+    - cron: '0 12 * * 1-5'
+  workflow_dispatch:
+jobs:
+  turma-a:
+    uses: ./.github/workflows/saudacao.yml
+    with:
+      nome: turma A
+  turma-b:
+    uses: ./.github/workflows/saudacao.yml
+    with:
+      nome: turma B
