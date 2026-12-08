@@ -1,0 +1,20 @@
+name: Matriz
+on: workflow_dispatch
+jobs:
+  testes:
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -V | tee relatorio.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-${{ matrix.python }}
+          path: relatorio.txt
