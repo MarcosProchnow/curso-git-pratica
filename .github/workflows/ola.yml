@@ -1,0 +1,15 @@
+name: Olá
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ola:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Olá, Actions"
+  depois:
+    needs: ola
+    runs-on: ubuntu-latest
+    steps:
+      - run: uname -a
