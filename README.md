@@ -1,5 +1,4 @@
-# Repositório de treino
+# Exercício
 
-Exemplos reais das aulas do curso Git e GitHub na Prática (Professor Prochnow).
-Material: https://github.com/MarcosProchnow/curso-git-e-github
-Os nomes e e-mails dos commits são fictícios.
+1. Corrija soma.py
+2. Rode: python3 verificar.py
