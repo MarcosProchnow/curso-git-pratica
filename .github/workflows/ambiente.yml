@@ -1,0 +1,14 @@
+name: Ambiente
+on: workflow_dispatch
+jobs:
+  mostrar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ vars.SAUDACAO }}"
+      - run: echo "Token ${{ secrets.TOKEN_EXEMPLO }}"
+  publicar:
+    needs: mostrar
+    environment: producao
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Publicando"
